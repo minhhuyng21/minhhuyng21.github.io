@@ -1115,7 +1115,15 @@ const projectsData = {
     tags: ["Python", "CrewAI", "Autogen"],
     fullPageUrl: "project_multiagent.html",
     content: `updating....`},
+
+"project-latex": {
+    icon: '🤖',
+    title: "Biology Multi Agent",
+    tags: ["Python", "CrewAI", "Autogen"],
+    fullPageUrl: "project_latex.html",
+    content: `updating....`},
 };
+
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1408,7 +1416,13 @@ const CERTS_DATA = [
     title:  'Potential Award — AI Challenge (High School Category B) ',
     issuer: 'Youth Science and Technology Development Center, Ho Chi Minh City',
     img:    'assets/certi/aic_2025.png',
-    orient: 'pt',
+    orient: 'ls',
+  },
+  {
+    title:  'Encouragement Prize — AI Challenge (High School Category B) ',
+    issuer: 'Youth Science and Technology Development Center, Ho Chi Minh City',
+    img:    'assets/certi/aic_2024.png',
+    orient: 'ls',
   },
   // ── Thêm cert mới bên dưới ──
   // {
