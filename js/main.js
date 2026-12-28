@@ -20,7 +20,7 @@ const projectsData = {
 // Khối HTML trong `content` được dùng lại y hệt trong project1.html
 
 "project-smarthome": {
-    icon: '🏠',
+    icon: '<img src="assets/icons/lvgl.svg" alt="">',
     title: "ESPScreen: Smart Home Touchscreen",
     tags: ["C / C++", "ESP32-S3", "ESP-NOW", "LVGL", "HomeKit", "ESPHome"],
     fullPageUrl: "project_smarthome.html",
@@ -44,7 +44,7 @@ const projectsData = {
   </div>`},
 
 "project-esp32mqtt": {
-    icon: '💡',
+    icon: '<img src="assets/icons/mqtt.svg" alt="">',
     title: "ESP32 MQTT Web Control",
     tags: ["ESP32", "ESP-IDF", "MQTT", "Python", "Flask"],
     fullPageUrl: "project_esp32mqtt.html",
@@ -358,7 +358,7 @@ const projectsData = {
 `
 },
   "project-emotion": {
-    icon: '<img src="assets/emotion/face.jpg" alt="">',
+    icon: '<img src="assets/icons/emotion.svg" alt="">',
     title: "Facial Emotion Analysis for Lesson Quality Evaluation",
     tags: ["Python", "HSEmotion", "OpenCV", "Matplotlib", "AutoGen"],
     fullPageUrl: "project_emotion.html",
@@ -1146,11 +1146,26 @@ const projectsData = {
 `},
 "project-yolo": {
     icon: '<img src="assets/yolo/yolo.svg" alt="">',
-    title: "Bui Thi Xuan High school Uniform detection",
-    tags: ["Python", "YOLO", "CV2", "Jetson Nano"],
-    content: `<p class="pd-lede">Write-up coming soon.</p>`},
+    title: "Bui Thi Xuan Uniform Detection",
+    tags: ["Python", "YOLOv8", "OpenCV", "Jetson Nano"],
+    fullPageUrl: "project_btx.html",
+    content: `
+  <p class="pd-lede">
+    A real-time camera system that recognizes the Bui Thi Xuan High School uniform
+    and greets students by voice.
+  </p>
+  <div class="pd-h3">Highlights</div>
+  <ul class="pd-list">
+    <li><b>Custom model:</b> a YOLOv8 detector trained on one class, with 94.8% mAP@50–95 on its validation set.</li>
+    <li><b>Two-step check:</b> a face detector and a 5-second hold run before the uniform check.</li>
+    <li><b>Physical output:</b> the result is spoken aloud and can be sent to a device over serial.</li>
+  </ul>
+  <div class="pd-cta">
+    <a href="project_btx.html" class="btn-p">View full page →</a>
+    <a href="https://github.com/minhhuyng21/btx_detect" class="btn-s" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>`},
 "project-multiagent": {
-    icon: '🤖',
+    icon: '<img src="assets/icons/multi-agent.svg" alt="">',
     title: "Biology Multi-Agent System",
     tags: ["Python", "CrewAI", "AutoGen", "LangChain", "Groq"],
     fullPageUrl: "project_multiagent.html",
