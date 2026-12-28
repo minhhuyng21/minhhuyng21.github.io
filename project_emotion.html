@@ -8,6 +8,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Áp theme trước khi vẽ trang để không bị chớp màu -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('user-theme')||'colorful'}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/main.js" defer></script>
 </head>
@@ -298,17 +300,17 @@
 
           <div class="pd-media pd-visual-grid">
             <figure>
-              <img src="assets/bar.png" alt="Emotion distribution bar chart">
+              <img src="assets/emotion/bar.png" alt="Emotion distribution bar chart">
               <figcaption>Emotion distribution</figcaption>
             </figure>
 
             <figure>
-              <img src="assets/pie.png" alt="Emotion distribution pie chart">
+              <img src="assets/emotion/pie.png" alt="Emotion distribution pie chart">
               <figcaption>Emotion proportions</figcaption>
             </figure>
 
             <figure>
-              <img src="assets/heat.png" alt="Emotion heatmap over time">
+              <img src="assets/emotion/heat.png" alt="Emotion heatmap over time">
               <figcaption>Emotion changes over time</figcaption>
             </figure>
           </div>
@@ -322,8 +324,8 @@
 
         <div class="pd-media">
           <img
-            src="assets/agent.png"
-            alt="Real-time facial emotion recognition result"
+            src="assets/emotion/agent.png"
+            alt="AI-generated emotion analysis report"
           >
         </div>
 
@@ -383,9 +385,6 @@
             Facial-expression recognition alone cannot fully determine
             whether a student understands or is engaged with the lesson.
           </li>
-          <li>
-            _______________________________________________
-          </li>
         </ul>
 
         <div class="pd-h3">Future Work</div>
@@ -414,9 +413,6 @@
           <li>
             Explore asynchronous post-lesson analysis as an alternative
             when real-time processing is not required.
-          </li>
-          <li>
-            _______________________________________________
           </li>
         </ul>
 

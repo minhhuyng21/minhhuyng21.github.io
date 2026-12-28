@@ -19,6 +19,54 @@ const projectsData = {
     // ── Thay nguyên object "project-1" trong projectsData (main.js) bằng bản này ──
 // Khối HTML trong `content` được dùng lại y hệt trong project1.html
 
+"project-smarthome": {
+    icon: '🏠',
+    title: "ESPScreen: Smart Home Touchscreen",
+    tags: ["C / C++", "ESP32-S3", "ESP-NOW", "LVGL", "HomeKit", "ESPHome"],
+    fullPageUrl: "project_smarthome.html",
+    content: `
+  <p class="pd-lede">
+    A small touchscreen that controls the lights at home. It talks directly to a relay
+    behind the wall switch and stays in sync with Apple Home.
+  </p>
+  <div class="pd-media">
+    <img src="assets/smarthome/home.webp" width="480" height="320" alt="ESPScreen home screen with two lights">
+  </div>
+  <div class="pd-h3">Highlights</div>
+  <ul class="pd-list">
+    <li><b>Three ways to switch:</b> the touchscreen, Apple Home, or the button on the relay.</li>
+    <li><b>Confirmed state:</b> if the relay does not answer within one second, the screen goes back to the previous state.</li>
+    <li><b>No vendor cloud:</b> the screen and the relays communicate over ESP-NOW.</li>
+  </ul>
+  <div class="pd-cta">
+    <a href="project_smarthome.html" class="btn-p">View full page →</a>
+    <a href="https://github.com/minhhuyng21/smarthome-system" class="btn-s" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>`},
+
+"project-esp32mqtt": {
+    icon: '💡',
+    title: "ESP32 MQTT Web Control",
+    tags: ["ESP32", "ESP-IDF", "MQTT", "Python", "Flask"],
+    fullPageUrl: "project_esp32mqtt.html",
+    content: `
+  <p class="pd-lede">
+    A DIY smart plug prototype. A web page sends a command through an MQTT broker,
+    and an ESP32 switches the relay for a lamp.
+  </p>
+  <div class="pd-media">
+    <img src="assets/esp32-mqtt/ui.webp" width="1400" height="943" alt="Web dashboard with light controls">
+  </div>
+  <div class="pd-h3">Highlights</div>
+  <ul class="pd-list">
+    <li><b>Full chain:</b> firmware in C, a Flask web app, a cloud broker, and the circuit.</li>
+    <li><b>Real device state:</b> the page shows what the ESP32 reports, not just what was sent.</li>
+    <li><b>Protected:</b> MQTT runs over TLS, and only users who enter the password can send commands.</li>
+  </ul>
+  <div class="pd-cta">
+    <a href="project_esp32mqtt.html" class="btn-p">View full page →</a>
+    <a href="https://github.com/minhhuyng21/esp32-mqtt-web-control" class="btn-s" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>`},
+
 "project-aic": {
     icon: '<img src="assets/aic/aic.png">',
     title: "Multimodal Video Retrieval System",
@@ -310,7 +358,7 @@ const projectsData = {
 `
 },
   "project-emotion": {
-    icon: '<img src="assets/face.jpg">',
+    icon: '<img src="assets/emotion/face.jpg" alt="">',
     title: "Facial Emotion Analysis for Lesson Quality Evaluation",
     tags: ["Python", "HSEmotion", "OpenCV", "Matplotlib", "AutoGen"],
     fullPageUrl: "project_emotion.html",
@@ -454,13 +502,6 @@ const projectsData = {
         possible to visualize changes in emotional state and identify periods
         that may require further analysis.
       </p>
-
-      <div class="pd-media">
-        <img
-          src="assets/emotion/emotion-result.png"
-          alt="Real-time facial emotion recognition result"
-        >
-      </div>
 
       <div class="pd-h3">Data Visualization</div>
 
@@ -655,7 +696,7 @@ const projectsData = {
 },
 "project-chatbot": {
     icon: '🤖',
-    title: "Virtual information Assisstant",
+    title: "Virtual Information Assistant",
     tags: ["Python", "Streamlit", "Langchain", "SQL", "Faiss"],
     fullPageUrl: "project_chatbot.html",
     content: `
@@ -1104,129 +1145,120 @@ const projectsData = {
   </div>
 `},
 "project-yolo": {
-    icon: '🤖',
+    icon: '<img src="assets/yolo/yolo.svg" alt="">',
     title: "Bui Thi Xuan High school Uniform detection",
     tags: ["Python", "YOLO", "CV2", "Jetson Nano"],
-    fullPageUrl: "project_yolo.html",
-    content: `updating....`},
+    content: `<p class="pd-lede">Write-up coming soon.</p>`},
 "project-multiagent": {
     icon: '🤖',
-    title: "Biology Multi Agent",
-    tags: ["Python", "CrewAI", "Autogen"],
+    title: "Biology Multi-Agent System",
+    tags: ["Python", "CrewAI", "AutoGen", "LangChain", "Groq"],
     fullPageUrl: "project_multiagent.html",
-    content: `updating....`},
-
-"project-latex": {
-    icon: '🤖',
-    title: "Biology Multi Agent",
-    tags: ["Python", "CrewAI", "Autogen"],
-    fullPageUrl: "project_latex.html",
-    content: `updating....`},
+    content: `
+  <p class="pd-lede">
+    A learning project where several AI agents with different specialities answer
+    the same biology question, built twice to compare two frameworks.
+  </p>
+  <div class="pd-h3">Two Versions</div>
+  <ul class="pd-list">
+    <li><b>CrewAI pipeline:</b> a molecular expert and an ecology and evolution expert
+      each research the topic, then a synthesizer merges their reports.</li>
+    <li><b>AutoGen group chat:</b> two experts, a curious student, and a moderator
+      discuss the question and work towards a consensus.</li>
+  </ul>
+  <div class="pd-h3">What I Explored</div>
+  <p class="pd-lede">
+    How a fixed sequence of tasks differs from an open conversation between agents,
+    using the same Llama 3 8B model for every role.
+  </p>
+  <div class="pd-cta">
+    <a href="project_multiagent.html" class="btn-p">View full page →</a>
+    <a href="https://github.com/minhhuyng21/Muilti-Agent" class="btn-s" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>`},
 };
 
 
 
+/* ══════════════════════════════
+   MODAL PROJECT
+══════════════════════════════ */
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. CAROUSEL LOOP
-    const track = document.querySelector('.carousel-track');
-    if (track) {
-        const cards = Array.from(track.children);
-        cards.forEach(card => {
-            const clone = card.cloneNode(true);
-            track.appendChild(clone);
-        });
-    }
+    const overlay = document.getElementById('projectModal');
+    if (!overlay) return; // Trang chi tiết không có modal
 
-    // 2. TÌM KIẾM MODAL
-    const modalOverlay = document.getElementById('projectModal');
-    
-    // Nếu không có HTML của Modal, báo lỗi đỏ ra F12 để bạn biết
-    if (!modalOverlay) {
-        console.error("🚨 LỖI NGHIÊM TRỌNG: Không tìm thấy thẻ HTML có id='projectModal'. Chức năng popup đã bị vô hiệu hóa.");
-        return; 
-    }
-
-    const closeBtn = document.getElementById('closeModal');
+    const box       = overlay.querySelector('.modal-content');
+    const closeBtn  = document.getElementById('closeModal');
     const expandBtn = document.getElementById('modalExpandBtn');
-    
-    const modalIcon = document.getElementById('modalIcon');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalTags = document.getElementById('modalTags');
-    const modalDesc = document.getElementById('modalDesc');
+    const icon      = document.getElementById('modalIcon');
+    const title     = document.getElementById('modalTitle');
+    const tags      = document.getElementById('modalTags');
+    const desc      = document.getElementById('modalDesc');
+    let lastFocus   = null;
 
-    // 3. XỬ LÝ CLICK MỞ MODAL (An toàn)
-    document.addEventListener('click', (e) => {
-        const triggerCard = e.target.closest('.modal-trigger');
-        
-        if (triggerCard) {
-            e.preventDefault(); 
-            
-            const itemId = triggerCard.getAttribute('data-id');
-            console.log("👉 Đang click vào ID:", itemId);
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'modalTitle');
+    box.tabIndex = -1;
+    closeBtn.setAttribute('aria-label', 'Close');
+    expandBtn.setAttribute('aria-label', 'Open full page');
 
-            // Kiểm tra xem có data không
-            if (typeof projectsData === 'undefined') {
-                alert("Lỗi: Biến projectsData chưa được khai báo! Hãy kiểm tra lại file JS.");
-                return;
-            }
-
-            const data = projectsData[itemId];
-
-            if (data) {
-                // Điền data vào HTML một cách cẩn thận (nếu thẻ tồn tại mới điền)
-                if (modalIcon) modalIcon.innerHTML = data.icon || "🏆";;
-                if (modalTitle) modalTitle.textContent = data.title || "";
-                if (modalDesc) modalDesc.innerHTML = data.content || "";
-                
-                // Xử lý tags
-                if (modalTags) {
-                    modalTags.innerHTML = '';
-                    if (data.tags && Array.isArray(data.tags)) {
-                        data.tags.forEach(tag => {
-                            const span = document.createElement('span');
-                            span.className = 'proj-tag';
-                            span.textContent = tag;
-                            modalTags.appendChild(span);
-                        });
-                    }
-                }
-
-                // Xử lý nút mở rộng
-                if (expandBtn) {
-                    if (data.fullPageUrl) {
-                        expandBtn.href = data.fullPageUrl;
-                        expandBtn.style.display = 'flex';
-                    } else {
-                        expandBtn.style.display = 'none'; 
-                    }
-                }
-
-                // Bật Modal
-                modalOverlay.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            } else {
-                // Báo lỗi ngay nếu click vào ID không có trong data
-                alert(`Lỗi: Thiếu dữ liệu cho mục "${itemId}". Hãy thêm vào biến projectsData!`);
-            }
-        }
+    // Biến tiêu đề card thành nút để mở được bằng bàn phím
+    document.querySelectorAll('.modal-trigger h3').forEach(h3 => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'card-open';
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.append(...h3.childNodes);
+        h3.append(btn);
     });
 
-    // 4. HÀM ĐÓNG MODAL
-    const closeModal = () => {
-        modalOverlay.classList.remove('active');
-        document.body.style.overflow = 'auto';
+    const isOpen = () => overlay.classList.contains('active');
+
+    const openModal = (id) => {
+        const data = projectsData[id];
+        if (!data) { console.warn(`Thiếu dữ liệu cho "${id}" trong projectsData`); return; }
+
+        icon.innerHTML    = data.icon || '📁';
+        title.textContent = data.title || '';
+        desc.innerHTML    = data.content || '';
+        tags.replaceChildren(...(data.tags || []).map(tag =>
+            Object.assign(document.createElement('span'), { className: 'proj-tag', textContent: tag })
+        ));
+        expandBtn.style.display = data.fullPageUrl ? 'flex' : 'none';
+        if (data.fullPageUrl) expandBtn.href = data.fullPageUrl;
+
+        lastFocus = document.activeElement;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        box.scrollTop = 0; // luôn bắt đầu từ đầu project mới
+        box.focus({ preventScroll: true });
     };
 
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
-    }
+    const closeModal = () => {
+        overlay.classList.remove('active');
+        document.body.style.overflow = ''; // trả lại overflow gốc trong CSS
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
 
-    modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) closeModal();
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return; // link GitHub hoạt động bình thường
+        const card = e.target.closest('.modal-trigger');
+        if (card) openModal(card.dataset.id);
+    });
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+
+    document.addEventListener('keydown', (e) => {
+        if (!isOpen()) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key !== 'Tab') return;
+        // Giữ focus bên trong modal
+        const items = [...box.querySelectorAll('a[href], button')].filter(el => el.offsetParent !== null);
+        const first = items[0], last = items[items.length - 1], cur = document.activeElement;
+        if (e.shiftKey && (cur === first || cur === box)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
     });
 });
-
-
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1258,8 +1290,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const nextTheme = themes[(currentIndex + 1) % themes.length];
 
             // Lấy tọa độ chuột lúc click
-            const x = event.clientX;
-            const y = event.clientY;
+            // (bấm bằng bàn phím thì không có tọa độ → lấy tâm của nút)
+            const rect = themeBtn.getBoundingClientRect();
+            const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+            const y = event.detail ? event.clientY : rect.top + rect.height / 2;
 
             // Tính toán bán kính lớn nhất từ điểm click để phủ kín màn hình
             const endRadius = Math.hypot(
@@ -1276,7 +1310,7 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             // Nếu trình duyệt hỗ trợ View Transitions API (Chrome/Edge đời mới)
-            if (document.startViewTransition) {
+            if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 const transition = document.startViewTransition(() => {
                     switchTheme();
                 });
@@ -1308,9 +1342,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-// ─── GIẢI PHÁP 1: GOOGLE TRANSLATE TỰ ĐỘNG ───
+// ─── GOOGLE TRANSLATE (EN ⇄ VI) ───
+// Google đọc cookie "googtrans" để biết có dịch hay không. Cookie này là nguồn duy nhất
+// cho trạng thái hiện tại; localStorage chỉ để nhớ lựa chọn cho lần ghé sau.
+const siteLang = {
+    get current() { return /(?:^|;\s*)googtrans=\/en\/vi/.test(document.cookie) ? 'vi' : 'en'; },
+    set(lang) {
+        const expired = 'expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+        // Google có thể ghi cookie ở cả host lẫn .domain → xóa đủ các biến thể
+        const parts = location.hostname.split('.');
+        document.cookie = `googtrans=; ${expired} path=/`;
+        for (let i = 0; i < parts.length - 1; i++) {
+            document.cookie = `googtrans=; ${expired} path=/; domain=.${parts.slice(i).join('.')}`;
+        }
+        if (lang === 'vi') document.cookie = 'googtrans=/en/vi; path=/; SameSite=Lax';
+        try { localStorage.setItem('user-lang', lang); } catch (e) {}
+    },
+};
 
-// 1. Nhúng động script của Google Translate vào trang
+// Khôi phục lựa chọn cũ TRƯỚC khi script của Google chạy
+try {
+    if (localStorage.getItem('user-lang') === 'vi' && siteLang.current === 'en') siteLang.set('vi');
+} catch (e) {}
+
+window.googleTranslateElementInit = function() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,vi',
+        autoDisplay: false
+    }, 'google_translate_element');
+};
+
 (function loadGoogleTranslate() {
     const script = document.createElement('script');
     script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
@@ -1318,43 +1380,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.head.appendChild(script);
 })();
 
-// 2. Khởi tạo Google Translate dạng ẩn
-window.googleTranslateElementInit = function() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'en', // Ngôn ngữ gốc của trang web
-        includedLanguages: 'en,vi', // Chỉ cho phép chuyển giữa Anh và Việt
-        autoDisplay: false
-    }, 'google_translate_element');
-};
-
-// 3. Hàm kích hoạt đổi ngôn ngữ khi bấm nút #langToggle
 document.addEventListener("DOMContentLoaded", () => {
     const langBtn = document.getElementById('langToggle');
-    let currentLang = localStorage.getItem('user-lang') || 'en';
-
-    if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            // Đổi trạng thái qua lại giữa 'en' và 'vi'
-            currentLang = currentLang === 'en' ? 'vi' : 'en';
-            localStorage.setItem('user-lang', currentLang);
-
-            // Tìm khung chọn ngôn ngữ của Google Translate để trigger tự động
-            const selectEl = document.querySelector('.goog-te-combo');
-            if (selectEl) {
-                selectEl.value = currentLang;
-                selectEl.dispatchEvent(new Event('change'));
-            } else {
-                // Fallback nếu Google Translate chưa kịp load
-                location.hash = currentLang === 'vi' ? '#googtrans(en|vi)' : '#googtrans(en|en)';
-                location.reload();
-            }
-        });
-    }
+    if (!langBtn) return;
+    langBtn.addEventListener('click', () => {
+        siteLang.set(siteLang.current === 'vi' ? 'en' : 'vi');
+        location.reload();
+    });
 });
-
-
-
-
 
 
 /* ══════════════════════════════
@@ -1371,65 +1404,63 @@ document.addEventListener("DOMContentLoaded", () => {
    - title   : Tên cert hiển thị
    - issuer  : Tổ chức · Năm
    - img     : Đường dẫn ảnh từ assets/certs/
-   - orient  : 'ls' = landscape | 'pt' = portrait
-               (chỉ ảnh hưởng kích thước thumbnail trong carousel,
-                popup luôn tự vừa với ảnh thật)
+   - size    : [rộng, cao] của ảnh gốc (px) → card tự đúng tỉ lệ, không bị cắt
 ════════════════════════════════════════ */
 const CERTS_DATA = [
   {
     title:  'Google AI Essentials',
     issuer: 'Google / Coursera · 2024',
     img:    'assets/certi/google.png',
-    orient: 'ls',
+    size:   [1130, 870],
   },
   {
-    title:  'City-level Math Olympiad',
-    issuer: 'Ministry of Education · 2026',
+    title:  'Certificate of Participation — Vietnam Open Robotics Challenge 2024',
+    issuer: 'FPT Education · 2024',
     img:    'assets/certi/FIF.png',
-    orient: 'ls',
+    size:   [2000, 1414],
   },
   {
-    title:  'Academic Ielts',
+    title:  'IELTS Academic',
     issuer: 'British Council',
     img:    'assets/certi/ielts.png',
-    orient: 'pt',
+    size:   [717, 1017],
   },
   {
     title:  'MODULE 1: FOUNDATION IN DEEP LEARNING, MACHINE LEARNING, COMPUTER VISION',
     issuer: 'New Turing Institute & PTNK Science Community',
     img:    'assets/certi/prise.png',
-    orient: 'ls',
+    size:   [1255, 890],
   },
   {
     title:  'Third-Prize: City-level Excellent Student Competition in Mathematics (Academic Year 2025-2026)',
     issuer: 'Ho Chi Minh City Level',
     img:    'assets/certi/math.png',
-    orient: 'pt',
+    size:   [506, 692],
   },  
   {
     title:  'Third Prize – Systems Software, Ho Chi Minh City High School Science and Engineering Fair (2024–2025)',
     issuer: 'Ho Chi Minh City Level',
     img:    'assets/certi/khkt.png',
-    orient: 'pt',
+    size:   [630, 882],
   },
   {
     title:  'Potential Award — AI Challenge (High School Category B) ',
     issuer: 'Youth Science and Technology Development Center, Ho Chi Minh City',
     img:    'assets/certi/aic_2025.png',
-    orient: 'ls',
+    size:   [677, 486],
   },
   {
     title:  'Encouragement Prize — AI Challenge (High School Category B) ',
-    issuer: 'Youth Science and Technology Development Center, Ho Chi Minh City',
+    issuer: 'Department of Information and Communications, Ho Chi Minh City · 2024',
     img:    'assets/certi/aic_2024.png',
-    orient: 'ls',
+    size:   [976, 750],
   },
   // ── Thêm cert mới bên dưới ──
   // {
   //   title:  'Tên chứng chỉ',
   //   issuer: 'Tổ chức · Năm',
-  //   img:    'assets/certs/ten-file.jpg',
-  //   orient: 'ls',  // hoặc 'pt'
+  //   img:    'assets/certi/ten-file.png',
+  //   size:   [1200, 850],
   // },
 ];
 
@@ -1438,235 +1469,297 @@ const CERTS_DATA = [
    2. KHỞI TẠO — không cần chỉnh bên dưới
 ════════════════════════════════════════ */
 (function initCertCarousel() {
+  const track = document.getElementById('certsTrack');
+  const outer = document.getElementById('certsOuter');
+  if (!track || !outer) return; // trang không có carousel
 
-  // Lấy các element cần thiết
-  const track   = document.getElementById('certsTrack');
-  const outer   = document.getElementById('certsOuter');
-  const popup   = document.getElementById('certPopup');
-  const popupIn = document.getElementById('certPopupInner');
-  const popupT  = document.getElementById('certPopupTitle');
-  const popupS  = document.getElementById('certPopupSub');
+  const count = CERTS_DATA.length;
 
-  // Nếu thiếu element nào thì dừng, tránh crash
-  if (!track || !outer || !popup || !popupIn || !popupT || !popupS) {
-    console.warn('Cert carousel: thiếu element HTML, kiểm tra lại id trong cert-carousel.html');
-    return;
-  }
-
-  /* ── Build từng card ── */
-  function makeCard(cert) {
-    // Khai báo card TRƯỚC khi set dataset
+  /* ── Build card. Bản clone chỉ để loop: ẩn với bàn phím và screen reader ── */
+  function makeCard(cert, index, isClone) {
+    const [w, h] = cert.size || [4, 3];
     const card = document.createElement('div');
-    card.className        = `cert-card-new ${cert.orient}`;
-    card.dataset.title    = cert.title;
-    card.dataset.issuer   = cert.issuer;
-    card.dataset.img      = cert.img;
-    card.dataset.orient   = cert.orient;
+    card.className = 'cert-card-new';
+    card.style.aspectRatio = `${w} / ${h}`;
+    card.dataset.index = index;
+    if (isClone) {
+      card.setAttribute('aria-hidden', 'true');
+    } else {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `${cert.title} — enlarge`);
+    }
 
-    // Ảnh thumbnail (cover — lấp đầy card, được cắt là bình thường)
     const img = document.createElement('img');
-    img.alt   = cert.title;
-    img.src   = cert.img;
-    img.onerror = function () {
-      this.replaceWith(
-        Object.assign(document.createElement('div'), {
-          className:   'cert-placeholder',
-          textContent: cert.title,
-        })
-      );
-    };
-    card.appendChild(img);
+    img.alt = '';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.onerror = () => img.replaceWith(
+      Object.assign(document.createElement('div'), { className: 'cert-placeholder', textContent: cert.title })
+    );
+    img.src = cert.img;
 
-    // Shine layer
-    const shine = document.createElement('div');
-    shine.className = 'cert-shine-layer';
-    card.appendChild(shine);
-
-    // Info bar
-    const info = document.createElement('div');
-    info.className = 'cert-info-bar';
-    info.innerHTML = `<strong>${cert.title}</strong><span>${cert.issuer}</span>`;
-    card.appendChild(info);
-
+    const shine = Object.assign(document.createElement('div'), { className: 'cert-shine-layer' });
+    const info  = Object.assign(document.createElement('div'), { className: 'cert-info-bar' });
+    info.append(
+      Object.assign(document.createElement('strong'), { textContent: cert.title }),
+      Object.assign(document.createElement('span'),   { textContent: cert.issuer })
+    );
+    card.append(img, shine, info);
     return card;
   }
-
-  // Render cards vào track
-  CERTS_DATA.forEach(cert => track.appendChild(makeCard(cert)));
-
-  // Clone toàn bộ để loop vô hạn
-  const origCards = Array.from(track.children);
-  origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+  CERTS_DATA.forEach((c, i) => track.append(makeCard(c, i, false)));
+  CERTS_DATA.forEach((c, i) => track.append(makeCard(c, i, true)));
 
   /* ── Tilt 3D + Shine theo chuột ── */
-  function attachTilt(card) {
-    card.addEventListener('mousemove', e => {
-      const r  = card.getBoundingClientRect();
-      const x  = (e.clientX - r.left) / r.width;
-      const y  = (e.clientY - r.top)  / r.height;
-      card.style.transform = `perspective(700px) rotateX(${(y - .5) * 15}deg) rotateY(${(x - .5) * -15}deg) scale(1.04)`;
-      const shine = card.querySelector('.cert-shine-layer');
-      if (shine) {
-        shine.style.setProperty('--mx', x * 100 + '%');
-        shine.style.setProperty('--my', y * 100 + '%');
-      }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  track.querySelectorAll('.cert-card-new').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || isDragging || reduceMotion.matches) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top)  / r.height;
+      card.style.transform = `perspective(700px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 10}deg) scale(1.03)`;
+      card.style.setProperty('--mx', x * 100 + '%');
+      card.style.setProperty('--my', y * 100 + '%');
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) scale(1)';
-    });
-  }
-
-  /* ── Popup tự vừa với ảnh thật ──
-     - Không set width/height cứng
-     - Đọc naturalWidth/naturalHeight của ảnh gốc
-     - Scale xuống để vừa màn hình, giữ đúng tỉ lệ
-     - Không bao giờ cắt ảnh
-  ── */
-  function attachPopup(card) {
-    let popupRaf;
-
-    // Kích thước tối đa popup so với màn hình — chỉnh 2 dòng này
-    const MAX_W_RATIO = 0.42;   // tối đa 42% chiều rộng màn hình
-    const MAX_H_RATIO = 0.68;   // tối đa 68% chiều cao màn hình
-
-    card.addEventListener('mouseenter', () => {
-      // Reset popup về trạng thái loading
-      popupIn.innerHTML = '';
-      popup.style.width  = 'auto';
-      popup.style.height = 'auto';
-
-      const pImg    = document.createElement('img');
-      pImg.className = 'cert-popup-img';
-      pImg.alt       = card.dataset.title;
-
-      pImg.onload = function () {
-        // Tính kích thước tối đa
-        const maxW = window.innerWidth  * MAX_W_RATIO;
-        const maxH = window.innerHeight * MAX_H_RATIO;
-
-        // Scale giữ tỉ lệ ảnh gốc
-        const scaleW   = maxW / this.naturalWidth;
-        const scaleH   = maxH / this.naturalHeight;
-        const scale    = Math.min(scaleW, scaleH, 1); // không phóng to hơn ảnh gốc
-
-        const finalW   = Math.round(this.naturalWidth  * scale);
-
-        // Set width cho popup và ảnh, height tự tính (height: auto trong CSS)
-        popup.style.width  = finalW + 'px';
-        pImg.style.width   = '100%';
-
-        popup.classList.add('visible');
-      };
-
-      pImg.onerror = function () {
-        // Fallback nếu ảnh lỗi
-        this.replaceWith(
-          Object.assign(document.createElement('div'), {
-            className:   'cert-popup-placeholder',
-            textContent: card.dataset.title,
-          })
-        );
-        popup.style.width = '280px';
-        popup.classList.add('visible');
-      };
-
-      // Set src SAU khi gắn onload/onerror
-      pImg.src = card.dataset.img;
-      popupIn.appendChild(pImg);
-
-      popupT.textContent = card.dataset.title;
-      popupS.textContent = card.dataset.issuer;
-    });
-
-    card.addEventListener('mousemove', e => {
-      cancelAnimationFrame(popupRaf);
-      popupRaf = requestAnimationFrame(() => {
-        // Đọc kích thước popup thực tế (sau khi ảnh load)
-        const pw     = popup.offsetWidth;
-        const ph     = popup.offsetHeight;
-        const margin = 20;
-
-        let x = e.clientX + 28;
-        let y = e.clientY - ph / 2;
-
-        // Tránh ra ngoài màn hình
-        if (x + pw > window.innerWidth  - margin) x = e.clientX - pw - 28;
-        if (y < margin)                            y = margin;
-        if (y + ph > window.innerHeight - margin)  y = window.innerHeight - ph - margin;
-
-        popup.style.left = x + 'px';
-        popup.style.top  = y + 'px';
-      });
-    });
-
-    card.addEventListener('mouseleave', () => {
-      cancelAnimationFrame(popupRaf);
-      popup.classList.remove('visible');
-    });
-  }
-
-  // Gắn events cho tất cả cards (kể cả clones)
-  document.querySelectorAll('.cert-card-new').forEach(card => {
-    attachTilt(card);
-    attachPopup(card);
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
 
-  /* ── Auto-scroll + Drag + Touch ── */
-  const totalW   = origCards.reduce((sum, c) => sum + c.offsetWidth + 17, 0);
-  let offset     = 0;
-  const SPEED    = 0.55;   // px/frame — chỉnh tốc độ cuộn ở đây
-  let isHovering = false;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragBase   = 0;
-  let raf;
+  /* ── Khung xem ảnh lớn: click / chạm / Enter, ← → để chuyển, Esc để đóng ── */
+  const viewer = document.createElement('dialog');
+  viewer.className = 'cert-viewer';
+  viewer.setAttribute('aria-label', 'Certificate viewer');
+  viewer.innerHTML = `
+    <figure>
+      <img alt="">
+      <figcaption><strong></strong><span></span></figcaption>
+    </figure>
+    <button type="button" class="modal-btn cv-prev" aria-label="Previous certificate">‹</button>
+    <button type="button" class="modal-btn cv-next" aria-label="Next certificate">›</button>
+    <button type="button" class="modal-btn cv-close" aria-label="Close">&times;</button>`;
+  document.body.append(viewer);
+  const vImg = viewer.querySelector('img');
+  let current = 0;
 
-  function loop() {
-    if (!isDragging && !isHovering) {
-      offset += SPEED;
-      if (offset >= totalW) offset = 0;
+  function show(i) {
+    current = (i + count) % count;
+    const cert = CERTS_DATA[current];
+    vImg.src = cert.img;
+    vImg.alt = cert.title;
+    if (cert.size) [vImg.width, vImg.height] = cert.size; // giữ chỗ, không giật khi ảnh tải
+    viewer.querySelector('strong').textContent = cert.title;
+    viewer.querySelector('figcaption span').textContent = `${cert.issuer}  ·  ${current + 1}/${count}`;
+  }
+  function openViewer(i) {
+    show(i);
+    viewer.showModal();
+    document.body.style.overflow = 'hidden';
+    stop();
+  }
+  viewer.querySelector('.cv-prev').addEventListener('click', () => show(current - 1));
+  viewer.querySelector('.cv-next').addEventListener('click', () => show(current + 1));
+  viewer.querySelector('.cv-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  viewer.addEventListener('close', () => { document.body.style.overflow = ''; play(); });
+
+  /* ── Auto-scroll + kéo có quán tính ── */
+  const SPEED = 33;          // px/giây — chỉnh tốc độ cuộn ở đây
+  const DRAG_THRESHOLD = 6;  // px — dưới mức này tính là click, không phải kéo
+
+  let loopW = 0, offset = 0, velocity = 0; // velocity: px/giây còn lại sau khi thả tay
+  let isHovering = false, isDragging = false, hasFocus = false, isVisible = true;
+  let pointer = null, justDragged = false;
+  let raf = 0, lastTime = 0;
+
+  const wrap    = v => ((v % loopW) + loopW) % loopW;
+  const render  = () => { track.style.transform = `translate3d(${-offset}px,0,0)`; };
+  const measure = () => {
+    const old = loopW;
+    loopW = track.children[count].offsetLeft - track.children[0].offsetLeft; // 1 vòng, gồm cả gap
+    if (old && loopW) offset = offset / old * loopW;
+    if (loopW) { offset = wrap(offset); render(); }
+  };
+  const canAuto = () => !isHovering && !hasFocus && !reduceMotion.matches;
+  const canRun  = () => loopW > 0 && isVisible && !isDragging && !viewer.open && (canAuto() || velocity !== 0);
+
+  function tick(now) {
+    raf = 0;
+    if (!canRun()) return;
+    const dt = Math.min(Math.max(now - lastTime, 0), 100) / 1000;
+    lastTime = now;
+    velocity *= Math.exp(-4 * dt);
+    if (Math.abs(velocity) < 8) velocity = 0;
+    offset = wrap(offset + (velocity || (canAuto() ? SPEED : 0)) * dt);
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (raf || !canRun()) return;
+    lastTime = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; velocity = 0; }
+
+  measure();
+  play();
+  window.addEventListener('resize', () => { measure(); play(); });
+  reduceMotion.addEventListener('change', play);
+
+  if ('IntersectionObserver' in window) { // dừng khi nằm ngoài màn hình
+    new IntersectionObserver(es => { isVisible = es[es.length - 1].isIntersecting; play(); }).observe(outer);
+  }
+
+  outer.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') isHovering = true; });
+  outer.addEventListener('pointerleave', () => { isHovering = false; play(); });
+
+  outer.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    stop();
+    justDragged = false;
+    pointer = { id: e.pointerId, startX: e.clientX, base: offset, x: e.clientX, t: e.timeStamp };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!pointer || e.pointerId !== pointer.id) return;
+    const dx = e.clientX - pointer.startX;
+    if (!isDragging) {
+      if (Math.abs(dx) < DRAG_THRESHOLD) return;
+      isDragging = true;
+      outer.classList.add('dragging');
+      outer.setPointerCapture(e.pointerId);
+      track.querySelectorAll('.cert-card-new').forEach(c => { c.style.transform = ''; });
     }
-    track.style.transform = `translateX(${-offset}px)`;
-    raf = requestAnimationFrame(loop);
+    const dt = Math.max(e.timeStamp - pointer.t, 1) / 1000;
+    velocity = velocity * .6 + (pointer.x - e.clientX) / dt * .4;
+    pointer.x = e.clientX;
+    pointer.t = e.timeStamp;
+    offset = wrap(pointer.base - dx);
+    render();
+  });
+  function endDrag(e) {
+    if (!pointer || e.pointerId !== pointer.id) return;
+    // Giữ yên rồi mới thả → không trượt tiếp
+    if (!isDragging || e.type === 'pointercancel' || e.timeStamp - pointer.t > 80 || reduceMotion.matches) velocity = 0;
+    velocity = Math.max(-1800, Math.min(1800, velocity));
+    justDragged = isDragging;
+    isDragging = false;
+    pointer = null;
+    outer.classList.remove('dragging');
+    play();
   }
-  loop();
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
 
-  // Dừng khi hover vào carousel
-  outer.addEventListener('mouseenter', () => isHovering = true);
-  outer.addEventListener('mouseleave', () => isHovering = false);
-
-  // Drag chuột
-  outer.addEventListener('mousedown', e => {
-    isDragging = true;
-    dragStartX = e.clientX;
-    dragBase   = offset;
-    cancelAnimationFrame(raf);
-  });
-  window.addEventListener('mousemove', e => {
-    if (!isDragging) return;
-    let next = dragBase - (e.clientX - dragStartX);
-    offset = Math.max(0, Math.min(next, totalW - 1));
-    track.style.transform = `translateX(${-offset}px)`;
-  });
-  window.addEventListener('mouseup', () => {
-    if (isDragging) { isDragging = false; loop(); }
+  outer.addEventListener('click', e => {
+    const card = e.target.closest('.cert-card-new');
+    if (!card || justDragged) { justDragged = false; return; }
+    openViewer(+card.dataset.index);
   });
 
-  // Swipe mobile
-  outer.addEventListener('touchstart', e => {
-    isDragging = true;
-    dragStartX = e.touches[0].clientX;
-    dragBase   = offset;
-    cancelAnimationFrame(raf);
-  }, { passive: true });
-  outer.addEventListener('touchmove', e => {
-    if (!isDragging) return;
-    let next = dragBase - (e.touches[0].clientX - dragStartX);
-    offset = Math.max(0, Math.min(next, totalW - 1));
-    track.style.transform = `translateX(${-offset}px)`;
-  }, { passive: true });
-  outer.addEventListener('touchend', () => {
-    if (isDragging) { isDragging = false; loop(); }
+  /* ── Bàn phím: Tab tới card nào thì đưa card đó vào giữa ── */
+  outer.addEventListener('focusin', e => {
+    const card = e.target.closest('.cert-card-new');
+    if (!card || !card.matches(':focus-visible')) return;
+    hasFocus = true;
+    outer.scrollLeft = 0; // trình duyệt tự cuộn khung khi focus → trả về 0
+    offset = Math.max(0, card.offsetLeft - (outer.clientWidth - card.offsetWidth) / 2);
+    render();
   });
-
+  outer.addEventListener('focusout', () => { hasFocus = false; play(); });
+  outer.addEventListener('scroll', () => { outer.scrollLeft = 0; });
+  outer.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    openViewer(+e.target.closest('.cert-card-new').dataset.index);
+  });
 })();
+
+
+/* ══════════════════════════════
+   MENU MOBILE — nút hamburger dùng chung cho mọi trang
+══════════════════════════════ */
+document.addEventListener("DOMContentLoaded", () => {
+    const nav   = document.querySelector('nav');
+    const links = nav && nav.querySelector('.nav-links');
+    const right = nav && nav.querySelector('.nav-right');
+    if (!links || !right) return;
+
+    links.id = 'navLinks';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-icon-btn nav-menu-btn';
+    btn.setAttribute('aria-controls', 'navLinks');
+    btn.innerHTML = `
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/>
+        <path class="menu-close" d="M6 6l12 12M18 6L6 18"/>
+      </svg>`;
+    right.appendChild(btn);
+
+    const setOpen = (open) => {
+        nav.classList.toggle('menu-active', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    setOpen(false);
+
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('menu-active')));
+    links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('menu-active')) {
+            setOpen(false);
+            btn.focus();
+        }
+    });
+});
+
+
+/* ══════════════════════════════
+   HIỆN DẦN KHI CUỘN + ĐÁNH DẤU MỤC ĐANG XEM TRÊN NAV
+══════════════════════════════ */
+document.addEventListener("DOMContentLoaded", () => {
+    if (!('IntersectionObserver' in window)) return;
+
+    // 1. Hiện dần — chỉ áp dụng cho phần còn nằm dưới màn hình lúc tải trang
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const items = [...document.querySelectorAll(
+            '.about-grid > *, .proj-card, .certs-carousel-outer, .tl-item, .contact-links'
+        )].filter(el => el.getBoundingClientRect().top > window.innerHeight);
+
+        const io = new IntersectionObserver(entries => {
+            entries.filter(e => e.isIntersecting).forEach((e, i) => {
+                io.unobserve(e.target);
+                e.target.style.transitionDelay = `${i * 90}ms`; // các card cùng hàng hiện lần lượt
+                e.target.classList.add('is-in');
+                setTimeout(() => { // dọn sạch để không ảnh hưởng hiệu ứng hover
+                    e.target.classList.remove('reveal', 'is-in');
+                    e.target.style.transitionDelay = '';
+                }, 700 + i * 90);
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+
+        items.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    }
+
+    // 2. Đánh dấu mục đang xem (chỉ trang chủ, nơi link dạng "#about")
+    const links = new Map();
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+        const section = document.querySelector(a.getAttribute('href'));
+        if (section) links.set(section, a);
+    });
+    if (!links.size) return;
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            const a = links.get(e.target);
+            if (e.isIntersecting) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    links.forEach((_, section) => spy.observe(section));
+});

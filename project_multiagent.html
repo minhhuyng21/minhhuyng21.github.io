@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biology Multi-Agent System · Nguyen Minh Huy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Áp theme trước khi vẽ trang để không bị chớp màu -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('user-theme')||'colorful'}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+    <div class="aurora-blob b4"></div>
+    <div class="aurora-blob b5"></div>
+  </div>
+
+  <nav>
+    <a href="index.html#hero" class="nav-logo">Nguyen Minh Huy</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="langToggle" class="nav-icon-btn" title="Change Language">
+        <div id="google_translate_element" style="display:none;"></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path>
+        </svg>
+      </button>
+
+      <button id="themeToggle" class="nav-icon-btn" title="Toggle Theme">
+        <svg id="icon-colorful" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          <path d="M5 3v4M3 5h4M19 3v4M17 5h4"/>
+        </svg>
+        <svg id="icon-light" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg id="icon-dark" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <a href="mailto:minhhuy210108@gmail.com" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="section-wrap" style="padding-top:calc(var(--nav-h) + 3.5rem);display:flex;flex-direction:column;align-items:center;">
+      <a href="index.html#projects" class="pd-back" style="align-self:flex-start">&larr; Back to projects</a>
+
+      <span class="section-ey">Personal Project · 08/2024</span>
+      <h1 class="section-h">Biology Multi-Agent System</h1>
+      <p class="section-sub">A learning project where several AI agents with different specialities answer the same biology question, built twice: once with CrewAI and once with AutoGen.</p>
+
+      <div class="pd-badges">
+        <span class="pd-badge">Python</span>
+        <span class="pd-badge">CrewAI</span>
+        <span class="pd-badge">AutoGen</span>
+        <span class="pd-badge">LangChain</span>
+        <span class="pd-badge">Groq</span>
+        <span class="pd-badge">Llama 3 8B</span>
+      </div>
+
+      <hr class="section-div" style="width:100%;margin:2rem 0 2.5rem;">
+
+      <div style="max-width:760px;width:100%;">
+
+        <p class="pd-lede">
+          Instead of asking one model for one answer, this project gives the same question to
+          <b>agents with different points of view</b> and then combines what they say.
+          I built it to learn how multi-agent systems work in practice.
+        </p>
+
+        <div class="pd-stats">
+          <div class="pd-stat"><b>2</b><span>frameworks tried</span></div>
+          <div class="pd-stat"><b>3</b><span>agents in the CrewAI version</span></div>
+          <div class="pd-stat"><b>4</b><span>agents in the AutoGen version</span></div>
+          <div class="pd-stat"><b>1</b><span>shared LLM (Llama 3 8B)</span></div>
+        </div>
+
+        <div class="pd-h3">Idea</div>
+        <p class="pd-lede">
+          A biology topic can be explained at very different levels, from molecules inside a cell
+          to whole ecosystems. A single prompt tends to pick one of them. Here, each expert agent is
+          assigned one level, so the final answer has to consider both.
+        </p>
+
+        <div class="pd-h3">Version 1: CrewAI Pipeline</div>
+        <p class="pd-lede">
+          The CrewAI version runs as a fixed sequence of tasks. Two experts research the topic,
+          then a third agent merges their reports into one balanced answer.
+        </p>
+
+        <div class="pd-flow" role="img" aria-label="A topic goes to a molecular expert and an ecology and evolution expert, then to a synthesizer, which produces the final report">
+          <div class="pd-flow-row"><div class="pd-flow-box">Topic from the user</div></div>
+          <div class="pd-flow-row">
+            <div class="pd-flow-box"><b>Expert 1</b>Molecular mechanisms</div>
+            <div class="pd-flow-box"><b>Expert 2</b>Ecology &amp; evolution</div>
+          </div>
+          <div class="pd-flow-row"><div class="pd-flow-box"><b>Synthesizer</b>Combines both perspectives</div></div>
+          <div class="pd-flow-row"><div class="pd-flow-box">Final report</div></div>
+        </div>
+
+        <div class="pd-h3">Version 2: AutoGen Group Chat</div>
+        <p class="pd-lede">
+          The AutoGen version is a conversation rather than a pipeline. Four agents share one group chat,
+          and a <code>GroupChatManager</code> decides who speaks next.
+        </p>
+        <ul class="pd-list" style="margin-top:1rem;">
+          <li><b>Molecular biology expert:</b> contributes detail from the molecular side.</li>
+          <li><b>Ecology expert:</b> adds the ecological side and responds to the other expert.</li>
+          <li><b>Student:</b> opens the discussion and asks follow-up questions.</li>
+          <li><b>Moderator:</b> summarizes key points and guides the group towards a consensus.</li>
+        </ul>
+
+        <div class="pd-h3">Comparing the Two Approaches</div>
+        <table class="pd-table">
+          <tr><th>Aspect</th><th>CrewAI</th><th>AutoGen</th></tr>
+          <tr><td>Structure</td><td>Fixed task sequence</td><td>Open group conversation</td></tr>
+          <tr><td>Agents</td><td>2 experts + synthesizer</td><td>2 experts + student + moderator</td></tr>
+          <tr><td>Who goes next</td><td>Set in advance</td><td>Chosen by the manager</td></tr>
+          <tr><td>Ends when</td><td>The last task finishes</td><td>The round limit is reached</td></tr>
+          <tr><td>Output</td><td>One synthesized report</td><td>Chat history and a final answer</td></tr>
+        </table>
+
+        <div class="pd-h3">Design Choices</div>
+        <ul class="pd-list">
+          <li><b>Roles over one long prompt:</b> each agent has its own role and instructions, which keeps its perspective focused.</li>
+          <li><b>Separate agents and tasks:</b> in the CrewAI version they live in different files, so either can be changed independently.</li>
+          <li><b>One model for every agent:</b> all agents used <code>llama3-8b-8192</code> through Groq, so differences come from their roles rather than the model.</li>
+          <li><b>Safe configuration:</b> API keys are read from environment variables, not written in the code.</li>
+        </ul>
+
+        <div class="pd-h3">Limitations</div>
+        <ul class="pd-list">
+          <li><b>No live sources:</b> I experimented with Tavily and Wikipedia search, but the two main versions do not use them, so answers rely on what the model already knows.</li>
+          <li><b>Short discussions:</b> the AutoGen chat is limited to 4 rounds, which may end before the agents reach a consensus.</li>
+          <li><b>No formal evaluation:</b> I have not measured whether several agents give more accurate answers than one.</li>
+        </ul>
+
+        <div class="pd-h3">Future Work</div>
+        <ul class="pd-list">
+          <li>Connect the experts to search tools so that answers can cite sources.</li>
+          <li>Add a critic agent that challenges the first findings; its task prompts are already drafted in the repo.</li>
+          <li>Compare the answers with a single-agent baseline on the same set of questions.</li>
+        </ul>
+
+        <div class="pd-h3">Tech Stack</div>
+        <table class="pd-table">
+          <tr><th>Layer</th><th>Tools</th></tr>
+          <tr><td>Language</td><td>Python</td></tr>
+          <tr><td>Agent frameworks</td><td>CrewAI · AutoGen</td></tr>
+          <tr><td>LLM</td><td>Llama 3 8B via Groq</td></tr>
+          <tr><td>Integration</td><td>LangChain (<code>langchain-groq</code>)</td></tr>
+          <tr><td>Interface</td><td>Command line</td></tr>
+        </table>
+
+        <div class="pd-cta">
+          <a href="https://github.com/minhhuyng21/Muilti-Agent" class="btn-p" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <hr class="section-div">
+
+  <div class="section-wrap contact-center" id="contact">
+    <span class="section-ey" style="display:block;text-align:center">Let's connect</span>
+    <h2 class="section-h" style="margin-bottom:1rem">Open to conversations<br>and collaborations.</h2>
+    <p class="section-sub" style="max-width:430px;margin-left:auto;margin-right:auto;text-align:center">
+      "I have no special talent. I am only passionately curious."<br>Albert Einstein
+    </p>
+    <div class="contact-links">
+      <a href="mailto:minhhuy210108@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        minhhuy210108@gmail.com
+      </a>
+      <a href="https://github.com/minhhuyng21" target="_blank" rel="noopener noreferrer" class="contact-link">
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/minh-huy-nguyen-92a643318" target="_blank" rel="noopener noreferrer" class="contact-link">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span id="copyright-year"></span> Nguyen Minh Huy · Built with HTML, CSS &amp; JS
+  </footer>
+</body>
+</html>

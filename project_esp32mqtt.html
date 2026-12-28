@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 MQTT Web Control · Nguyen Minh Huy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Áp theme trước khi vẽ trang để không bị chớp màu -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('user-theme')||'colorful'}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+    <div class="aurora-blob b4"></div>
+    <div class="aurora-blob b5"></div>
+  </div>
+
+  <nav>
+    <a href="index.html#hero" class="nav-logo">Nguyen Minh Huy</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="langToggle" class="nav-icon-btn" title="Change Language">
+        <div id="google_translate_element" style="display:none;"></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path>
+        </svg>
+      </button>
+
+      <button id="themeToggle" class="nav-icon-btn" title="Toggle Theme">
+        <svg id="icon-colorful" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          <path d="M5 3v4M3 5h4M19 3v4M17 5h4"/>
+        </svg>
+        <svg id="icon-light" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg id="icon-dark" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <a href="mailto:minhhuy210108@gmail.com" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="section-wrap" style="padding-top:calc(var(--nav-h) + 3.5rem);display:flex;flex-direction:column;align-items:center;">
+      <a href="index.html#projects" class="pd-back" style="align-self:flex-start">&larr; Back to projects</a>
+
+      <span class="section-ey">Personal Project · 10/2026</span>
+      <h1 class="section-h">ESP32 MQTT Web Control</h1>
+      <p class="section-sub">A DIY smart plug prototype: switch a lamp from any browser through a Flask app, an MQTT broker, and an ESP32.</p>
+
+      <div class="pd-badges">
+        <span class="pd-badge">ESP32</span>
+        <span class="pd-badge">ESP-IDF</span>
+        <span class="pd-badge">C</span>
+        <span class="pd-badge">MQTT</span>
+        <span class="pd-badge">Python</span>
+        <span class="pd-badge">Flask</span>
+        <span class="pd-badge">EMQX Cloud</span>
+        <span class="pd-badge">Render</span>
+      </div>
+
+      <hr class="section-div" style="width:100%;margin:2rem 0 2.5rem;">
+
+      <div style="max-width:760px;width:100%;">
+        <p class="pd-lede">
+          The goal was to build the <b>whole chain myself</b>, from a button on a web page to a relay in a socket.
+          A normal lamp plugs in, and the ESP32 decides when it has power.
+        </p>
+
+        <figure class="pd-media">
+          <video controls muted playsinline preload="metadata" width="960" height="540" poster="assets/esp32-mqtt/demo-poster.jpg" aria-label="Demo: a phone turns a room lamp on and off from the web page">
+            <source src="assets/esp32-mqtt/demo.mp4" type="video/mp4">
+          </video>
+          <figcaption class="pd-caption">Turning a lamp on and off from a phone</figcaption>
+        </figure>
+
+        <div class="pd-h3">How It Works</div>
+        <div class="pd-flow pd-flow-both" role="img" aria-label="The browser talks to a Flask app over HTTPS, the app and the ESP32 exchange messages through an MQTT broker, and the ESP32 drives a relay for the lamp">
+          <div class="pd-flow-row"><div class="pd-flow-box"><b>Browser</b>HTTPS</div></div>
+          <div class="pd-flow-row"><div class="pd-flow-box"><b>Flask app</b>Hosted on Render</div></div>
+          <div class="pd-flow-row"><div class="pd-flow-box"><b>EMQX Cloud</b>MQTT over TLS</div></div>
+          <div class="pd-flow-row"><div class="pd-flow-box"><b>ESP32</b>ESP-IDF firmware</div></div>
+          <div class="pd-flow-row"><div class="pd-flow-box"><b>Relay → lamp</b></div></div>
+        </div>
+        <p class="pd-lede" style="margin-top:1.2rem;">
+          Commands and device state use <b>two separate MQTT topics</b>. The page shows the state reported by the ESP32,
+          not the command that was sent, so it stays <code>UNKNOWN</code> until the device answers.
+        </p>
+
+        <div class="pd-media">
+          <img src="assets/esp32-mqtt/ui.webp" width="1400" height="943" loading="lazy" alt="Web dashboard showing the MQTT connection, light state, and on and off buttons">
+          <span class="pd-caption">Web dashboard</span>
+        </div>
+
+        <div class="pd-h3">What I Built</div>
+        <ul class="pd-list">
+          <li><b>ESP32 firmware in C:</b> handles Wi-Fi reconnection, MQTT events, command parsing, and the GPIO that drives the relay.</li>
+          <li><b>Flask web app:</b> a dashboard and a small JSON API that publishes commands and tracks the device state.</li>
+          <li><b>Protected control:</b> users unlock the page with a password, and the server checks that authorization before every command instead of only disabling the buttons.</li>
+          <li><b>Encrypted messaging:</b> the firmware verifies the broker's TLS certificate, and both sides use MQTT credentials.</li>
+          <li><b>Circuit design:</b> an ESP32, a relay module, and a fuse. I tested the chain with an LED before moving to a lamp.</li>
+        </ul>
+
+        <div class="pd-media">
+          <img src="assets/esp32-mqtt/schematic.webp" width="956" height="592" loading="lazy" alt="Schematic with the ESP32, two-channel relay module, fuse, and output terminal">
+          <span class="pd-caption">Circuit schematic</span>
+        </div>
+
+        <div class="pd-note">
+          <strong>Safety:</strong>
+          the relay side uses 220 V mains, which can kill. This is a learning prototype, not a certified product
+          or a build guide.
+        </div>
+
+        <div class="pd-h3">Challenges</div>
+        <ul class="pd-list">
+          <li><b>Output still live when off:</b> I found that the output could still carry electricity with the relay and ESP32 off, so the hardware is not ready for everyday use.</li>
+          <li><b>Free hosting sleeps:</b> the MQTT connection drops when the server goes to sleep, and the first visit has to wake it up.</li>
+          <li><b>Fixed Wi-Fi settings:</b> the network name and password are built into the firmware, so changing them means flashing it again.</li>
+        </ul>
+
+        <div class="pd-h3">Tech Stack</div>
+        <table class="pd-table">
+          <tr><th>Layer</th><th>Tools</th></tr>
+          <tr><td>Firmware</td><td>C, ESP-IDF, FreeRTOS</td></tr>
+          <tr><td>Messaging</td><td>MQTT over TLS, EMQX Cloud</td></tr>
+          <tr><td>Web app</td><td>Python, Flask, paho-mqtt, gunicorn</td></tr>
+          <tr><td>Hardware</td><td>ESP32 DevKit, 2-channel relay module, 10 A fuse</td></tr>
+          <tr><td>Hosting</td><td>Render</td></tr>
+        </table>
+
+        <div class="pd-cta">
+          <a href="https://github.com/minhhuyng21/esp32-mqtt-web-control" class="btn-p" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <hr class="section-div">
+
+  <div class="section-wrap contact-center" id="contact">
+    <span class="section-ey" style="display:block;text-align:center">Let's connect</span>
+    <h2 class="section-h" style="margin-bottom:1rem">Open to conversations<br>and collaborations.</h2>
+    <p class="section-sub" style="max-width:430px;margin-left:auto;margin-right:auto;text-align:center">
+      "I have no special talent. I am only passionately curious."<br>Albert Einstein
+    </p>
+    <div class="contact-links">
+      <a href="mailto:minhhuy210108@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        minhhuy210108@gmail.com
+      </a>
+      <a href="https://github.com/minhhuyng21" target="_blank" rel="noopener noreferrer" class="contact-link">
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/minh-huy-nguyen-92a643318" target="_blank" rel="noopener noreferrer" class="contact-link">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span id="copyright-year"></span> Nguyen Minh Huy · Built with HTML, CSS &amp; JS
+  </footer>
+</body>
+</html>
